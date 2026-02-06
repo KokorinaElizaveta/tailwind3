@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+    
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-gray-100 grid grid-cols-3 gap-2 py-4">
+        <ul class="flex space-x-3 text-gray-600 items-center">
+            <li><a href="#" class="hover:underline">About</a></li>
+            <li><a href="#" class="hover:underline">Contact</a></li>
+            <li><a href="#" class="hover:underline">FAQ</a></li>
+        </ul>
+        <span class="col-start-3 flex items-center justify-end space-x-2">
+            <div class="relative" x-data="{ is_visible: false }">
+                <button @click="is_visible = !is_visible" class="flex items-center gap-1 bg-white px-3 py-1 rounded border hover:bg-gray-50">
+                    My Account
+                    <img src="images/trea.svg" alt="" class="w-4 h-4 transform transition-transform" :class="{ 'rotate-180': is_visible }">
+                </button>
+                <div x-show="is_visible" x-cloak @click.outside="is_visible = false" class="absolute right-0 mt-2 w-48 bg-white border rounded shadow-lg z-50 overflow-hidden">
+                    <span class="block cursor-pointer px-4 py-2 hover:bg-gray-100">Sign up</span>
+                    <span class="block cursor-pointer px-4 py-2 hover:bg-gray-100">Log in</span>
+                </div>
+            </div>
+            <div class="relative" x-data="{ open: false }">
+                <button @click="open = !open" class="flex items-center gap-1 bg-white px-3 py-1 rounded border hover:bg-gray-50">
+                    USD
+                    <img src="arrow.png" alt="arrow" class="w-4 h-4 transform transition-transform" :class="{ 'rotate-180': open }">
+                </button>
+                <div x-show="open" x-cloak @click.outside="open = false" class="absolute right-0 mt-2 w-48 bg-white border rounded shadow-lg z-50 overflow-hidden">
+                    <span class="block cursor-pointer px-4 py-2 hover:bg-gray-100">EUR</span>
+                    <span class="block cursor-pointer px-4 py-2 hover:bg-gray-100">RUB</span>
+                </div>
+            </div>
+        </span>
+    </nav>
+    <header class="px-4 py-2 flex justify-between items-start">
+        <div x-show="open" x-cloak @click.outside="open = false" class="absolute right-0 mt-2 w-48 bg-white border rounded shadow-lg z-50 overflow-hidden">
+            <span class="block cursor-pointer px-4 py-2 hover:bg-gray-100">Sign up</span>
+            <span class="block cursor-pointer px-4 py-2 hover:bg-gray-100">Log in</span>
+        </div>
+    </header>
+    <div class="px-4 py-2 flex justify-between items-start">
+        <div>
+            <span class="text-3xl font-bold text-yellow-400">MULTI</span>
+            <span class="text-3xl font-bold text-black">SHOP</span>
+        </div>
+        <div class="flex">
+            <button class="border border-gray-200 w-[300px] px-4 py-4 placeholder:text-xs" type="search" for="products">
+                <img class="w-4 h-4 transform transition-transform" :class="{ 'rotate-180': open }">
+            </button>
+            <div class="border-gray-200 w-7 flex justify-between">
+                <button class="border border-b border-gray-200 w-7 flex justify-between"></button>
+            </div>
+        </div>
+        <div class="text-right">
+            <div class="border-gray-200 px-3 py-1 customer service"></div>
+            <div class="border-gray-200 px-3 py-1 mt-1 w-12 ml-auto text-center">
+                <a href="46123456790">46123456790</a>
+            </div>
+        </div>
+    </div>
+    <section>
+        <div></div>
+        <div></div>
+    </section>
+</body>
+</html>
